@@ -38,3 +38,7 @@ mlm-chat/**/target/
 mlm-chat/**/target-*/
 mlm-chat/tools/*/out/
 mlm-chat/**/node_modules/
+
+# prebuilt pieces fetched by scripts/prepare-libs.sh
+app/libs/
+app/src/main/jniLibs/

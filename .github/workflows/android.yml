@@ -1,0 +1,35 @@
+name: Build Aghaye VPN APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [aghaye-vpn]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.13'
+
+      - name: Prepare prebuilt libs
+        run: bash scripts/prepare-libs.sh
+
+      - name: Build release APKs (debug-signed)
+        run: gradle :app:assembleRelease -PmlmTestSign --no-daemon
+
+      - name: Upload APKs
+        uses: actions/upload-artifact@v4
+        with:
+          name: aghaye-vpn-apk
+          path: app/build/outputs/apk/release/*.apk
+          if-no-files-found: error
+          retention-days: 30

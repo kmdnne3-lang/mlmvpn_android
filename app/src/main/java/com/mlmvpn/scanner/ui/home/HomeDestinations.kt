@@ -79,7 +79,7 @@ object HomeDestinations {
 
     // Apple's system colours. Using the real values rather than approximations is most of what
     // makes a grid of squircles read as "an iPhone home screen" instead of "coloured squares".
-    val Blue   = Color(0xFF007AFF)
+    val Blue   = Color(0xFF4FA3FF)
     val Green  = Color(0xFF34C759)
     val Indigo = Color(0xFF5856D6)
     val Orange = Color(0xFFFF9500)
@@ -152,9 +152,6 @@ object HomeDestinations {
         // «MLM Scout»: which of everything below really works on this line, and which is best. First,
         // because it is the answer to "where do I start" -- for a new user most of all.
         HomeApp("scout",             R.string.scout_title,        Icons.Default.Radar,         Blue, imageRes = R.drawable.ic_app_scout),
-        // «MLM CHAT»: phone-to-phone chat with no server, on the Telegram Android fork (mlm-chat/docs,
-        // T4/T23). It is not a page here: the tile opens the chat's own screen in its :chat process.
-        HomeApp(com.mlmvpn.scanner.chat.MlmChat.TILE_ID, R.string.home_mlmchat, Icons.Default.Forum, Blue, imageRes = R.drawable.gereh_logo),
         HomeApp("masque",            R.string.home_masque,        Icons.Default.Bolt,          Blue, imageRes = R.drawable.ic_app_masque),
         HomeApp("wireguard",         R.string.home_wireguard,     Icons.Default.VpnKey,        Green, imageRes = R.drawable.ic_app_wireguard),
         HomeApp("warp_on_warp",      R.string.home_warp_on_warp,  Icons.Default.Layers,        Orange, glyphRes = R.drawable.ic_glyph_layers),
@@ -292,7 +289,7 @@ object HomeDestinations {
      * appends it -- so forgetting to list a new one costs its position, never its icon.
      */
     val BOARD_DEFAULT: List<String> = listOf(
-        "scout", "mlmchat",
+        "scout",
         "masque", "wireguard", "warp_on_warp", "warp",
         "psiphon", "tor", "geph", "lantern", "urnetwork", "quick", "mae", "flux", "fenix",
         "amnezia", "proton", "windscribe", "outline", "npv", "github", "freeconfig", "tgproxy",
@@ -319,7 +316,7 @@ object HomeDestinations {
         "masque", "wireguard", "warp_on_warp", "warp", "psiphon", "tor", "geph", "lantern", "urnetwork", "quick", "mae", "flux", "fenix",
         "amnezia", "proton", "windscribe", "outline", "npv", "github", "vpngate", "openvpn", "nodes" -> Category.CONNECT
         "freeconfig", "iran", "fronting", "sublink", "configstudio", "cloud" -> Category.CONFIGS
-        "fixed_ip", "lan", "usage", "tutorial", "store", "scanner", "settings", "scout", "tgproxy", "widgetstudio", "mlmchat" -> Category.TOOLS
+        "fixed_ip", "lan", "usage", "tutorial", "store", "scanner", "settings", "scout", "tgproxy", "widgetstudio" -> Category.TOOLS
         "game" -> Category.GAMES
         "emergency_2", "emergency_3", "antisanction" -> Category.EMERGENCY
         else -> null

@@ -2,10 +2,6 @@ plugins {
     id 'com.android.application'
     id 'kotlin-android'
     id 'org.jetbrains.kotlin.plugin.compose'
-    // MLM CHAT: the Telegram fork's application-side build step (chat/build-logic): its strings as a
-    // hash-keyed asset table with stable ids, the string-id asset and lottie_meta.bin, which the
-    // fork's screens read at run time. It also takes this app's own strings into that table.
-    id 'org.telegram.build-app-plugin'
 }
 
 android {
@@ -93,6 +89,18 @@ android {
         }
     }
 
+    signingConfigs {
+        releaseSigning {
+            def ksPath = System.getenv('MRVPN_KEYSTORE_FILE')
+            if (ksPath != null && file(ksPath).exists()) {
+                storeFile file(ksPath)
+                storePassword System.getenv('MRVPN_KEYSTORE_PASSWORD')
+                keyAlias System.getenv('MRVPN_KEY_ALIAS')
+                keyPassword System.getenv('MRVPN_KEY_PASSWORD')
+            }
+        }
+    }
+
     buildTypes {
         release {
             // R8: shrink unused library code (keeps all app code + native core).
@@ -104,6 +112,11 @@ android {
             // Real releases are signed in Android Studio as before.
             if (project.hasProperty('mlmTestSign')) {
                 signingConfig signingConfigs.debug
+            } else {
+                def ksPath = System.getenv('MRVPN_KEYSTORE_FILE')
+                if (ksPath != null && file(ksPath).exists()) {
+                    signingConfig signingConfigs.releaseSigning
+                }
             }
         }
     }
@@ -120,7 +133,7 @@ android {
         jvmTarget = '17'
         // libv2ray.aar (new) bundles okhttp compiled with a newer Kotlin metadata (2.2)
         // than our compiler (1.9). This lets 1.9 read those classes instead of erroring.
-        freeCompilerArgs += ["-Xskip-metadata-version-check"]
+        freeCompilerArgs += ["-Xskip-metadata-version-check", "-Xbackend-threads=2", "-Xno-call-assertions", "-Xno-param-assertions", "-Xno-receiver-assertions"]
     }
 
     buildFeatures {
@@ -279,8 +292,6 @@ dependencies {
     implementation fileTree(dir: 'libs', include: ['*.aar'], exclude: ['webkit-1.8.0.aar'])
     implementation 'androidx.webkit:webkit:1.14.0' // Proton's sign-in (ProxyController), same as the fork's
 
-    // MLM CHAT (PLAN 13, T4/T23): the Telegram Android fork, run in the :chat process.
-    implementation project(':TMessagesProj')
     
     // Unit tests. There were none before Config Studio; these two exist so that
     // ConfigBuilder's golden fixtures can run as a plain JVM test rather than needing an

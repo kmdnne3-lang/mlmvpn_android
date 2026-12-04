@@ -125,7 +125,21 @@ internal class LocalXrayCore(private val fd: Int, private val onLog: ((String) -
     /** Down plus up through [tag] since the last read (the core resets its counters on a read). */
     fun traffic(tag: String): Long {
         val c = controller ?: return 0L
-        return runCatching { c.queryStats(tag, "downlink") + c.queryStats(tag, "uplink") }.getOrDefault(0L)
+        return runCatching {
+            val root = org.json.JSONObject(c.queryAllOutboundTrafficStats())
+            var sum = 0L
+            val keys = root.keys()
+            while (keys.hasNext()) {
+                val key = keys.next()
+                if (key != tag) continue
+                when (val v = root.opt(key)) {
+                    is Long -> sum += v
+                    is Int -> sum += v
+                    is org.json.JSONObject -> sum += v.optLong("downlink") + v.optLong("uplink")
+                }
+            }
+            sum
+        }.getOrDefault(0L)
     }
 }
 
