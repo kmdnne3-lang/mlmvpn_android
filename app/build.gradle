@@ -9,14 +9,14 @@ android {
     // 36 for the Telegram fork's libraries (androidx.core 1.16+). targetSdk stays 34: it, not
     // compileSdk, decides how Android treats the VPN services at run time.
     compileSdk 36
-    buildToolsVersion "35.0.0"
+    buildToolsVersion "36.0.0"
 
     defaultConfig {
         applicationId "com.mlmvpn.scanner"
         minSdk 24
         targetSdk 34
-        versionCode 83
-        versionName "1.2.47"
+        versionCode 84
+        versionName "1.3.0"
         // When this APK was built, in minutes since 2026-01-01: the crash collector counts a build
         // as newer by it, so a new APK with the same versionCode still reopens a closed issue it
         // hits (crash/CrashClient.appVersion).

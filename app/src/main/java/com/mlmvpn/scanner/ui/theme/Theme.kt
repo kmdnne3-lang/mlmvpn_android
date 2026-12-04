@@ -90,7 +90,7 @@ val ConnectedRed: Color
 private val SchemeBg = Color(0xFF000000)
 private val SchemeSurface = Color(0xFF1C1C1E)
 private val SchemeBorder = Color(0xFF3A3A3C)
-private val SchemePrimary = Color(0xFF38A0FF)
+private val SchemePrimary = Color(0xFF22B1E8)
 private val SchemeOnSurface = Color(0xFFFFFFFF)
 
 private val DarkColorScheme = darkColorScheme(

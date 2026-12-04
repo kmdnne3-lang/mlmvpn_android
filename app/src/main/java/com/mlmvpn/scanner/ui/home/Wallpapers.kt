@@ -79,11 +79,12 @@ object Wallpapers {
     val PRESETS: List<WallpaperPreset> = listOf(
         WallpaperPreset(
             "brand", "برند", "Brand",
-            base = Color(0xFF0B1220),
+            base = Color(0xFF061626),
             blobs = listOf(
-                Blob(0.22f, 0.14f, 0.88f, Color(0xFF1E56B0)),
-                Blob(0.88f, 0.30f, 0.60f, Color(0xFF1B3F86)),
-                Blob(0.50f, 0.96f, 0.75f, Color(0xFF070D18)),
+                Blob(0.20f, 0.10f, 0.92f, Color(0xFF0A66C2)),
+                Blob(0.86f, 0.32f, 0.58f, Color(0xFF0E4E8E)),
+                Blob(0.74f, 0.82f, 0.30f, Color(0xFF0FA3E0)),
+                Blob(0.50f, 0.97f, 0.78f, Color(0xFF02243D)),
             ),
         ),
         WallpaperPreset(

@@ -149,9 +149,9 @@ fun SplashScreen(onFinished: () -> Unit) {
                 .background(
                     Brush.verticalGradient(
                         listOf(
-                            Color(0xFF0A101C).copy(alpha = 0.90f),
-                            Color(0xFF0A101C).copy(alpha = 0.72f),
-                            Color(0xFF0A101C).copy(alpha = 0.90f),
+                            Color(0xFF061626).copy(alpha = 0.90f),
+                            Color(0xFF061626).copy(alpha = 0.72f),
+                            Color(0xFF061626).copy(alpha = 0.90f),
                         )
                     )
                 )
@@ -194,7 +194,7 @@ fun SplashScreen(onFinished: () -> Unit) {
                         .background(
                             Brush.radialGradient(
                                 listOf(
-                                    Color(0xFF2E7BFF).copy(alpha = 0.55f),
+                                    Color(0xFF22B1E8).copy(alpha = 0.55f),
                                     Color.Transparent,
                                 )
                             )
