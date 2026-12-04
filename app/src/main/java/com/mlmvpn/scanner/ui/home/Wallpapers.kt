@@ -67,16 +67,25 @@ data class WallpaperPreset(
 object Wallpapers {
 
     const val CUSTOM_ID = "custom"
-    const val DEFAULT_ID = "dusk"
+    const val DEFAULT_ID = "brand"
     const val PREF_KEY = "wallpaper_id"
     const val BLUR_KEY = "wallpaper_blur"
 
     /**
-     * Ten backdrops. The first echoes the warm brown haze of the reference screenshot; the rest
-     * walk the hue circle at the same lightness, so switching between them changes the mood
-     * without ever changing how legible the screen is.
+     * Ten backdrops. The first is the brand backdrop: the deep navy-and-electric-blue field of
+     * the app's own logo. The rest walk the hue circle at the same lightness, so switching
+     * between them changes the mood without ever changing how legible the screen is.
      */
     val PRESETS: List<WallpaperPreset> = listOf(
+        WallpaperPreset(
+            "brand", "برند", "Brand",
+            base = Color(0xFF0B1220),
+            blobs = listOf(
+                Blob(0.22f, 0.14f, 0.88f, Color(0xFF1E56B0)),
+                Blob(0.88f, 0.30f, 0.60f, Color(0xFF1B3F86)),
+                Blob(0.50f, 0.96f, 0.75f, Color(0xFF070D18)),
+            ),
+        ),
         WallpaperPreset(
             "dusk", "شامگاه", "Dusk",
             base = Color(0xFF241A16),

@@ -12,8 +12,15 @@ import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.ui.draw.blur
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.res.painterResource
 import androidx.compose.material3.Text
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -173,61 +180,41 @@ fun SplashScreen(onFinished: () -> Unit) {
 
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
 
-            // The mark's colour is read once, above the Canvas: the palette resolves against
-            // the Appearance setting now, and a DrawScope cannot invoke composables.
-            val markColor = Primary
-            Canvas(modifier = Modifier.size(240.dp)) {
-                val cx = size.width / 2f
-                val cy = size.height / 2f
-                val r = size.minDimension * 0.30f
-                val stroke = size.minDimension * 0.055f
-
-                // ---- the mark ------------------------------------------------------------
-                // Ring with a gap at the bottom, exactly where the dot lives.
-                val ringAlpha = (1f - morph.value).coerceIn(0f, 1f)
-                if (ringAlpha > 0f) {
-                    drawArc(
-                        color = markColor.copy(alpha = ringAlpha),
-                        startAngle = 118f,
-                        sweepAngle = 304f * arcSweep.value,
-                        useCenter = false,
-                        topLeft = Offset(cx - r, cy - r),
-                        size = Size(r * 2, r * 2),
-                        style = Stroke(width = stroke, cap = androidx.compose.ui.graphics.StrokeCap.Round),
-                    )
-                    drawM(cx, cy, r, stroke, markColor.copy(alpha = markAlpha.value * ringAlpha))
-                }
-
-                // ---- the dot, and what it becomes ---------------------------------------
-                val dotY = cy + r * 0.98f
-                // Climbs clear of the canvas so the exhaust never reaches the tagline.
-                val rocketY = dotY - (dotY + size.height * 0.22f) * launch.value
-
-                // The dot and the rocket overlap through the whole morph: the ring stays until
-                // the rocket is already legible, and only then hands over. Cross-fading two
-                // shapes that share a centre is what makes it read as one thing becoming
-                // another instead of one thing replacing another.
-                val m = morph.value
-                if (m < 0.85f) {
-                    // The dot swells and thins as the rocket grows out of it.
-                    val a = (1f - m / 0.85f).coerceIn(0f, 1f)
-                    drawCircle(
-                        color = markColor.copy(alpha = a),
-                        radius = stroke * (1.15f + 1.5f * m) * dotScale.value,
-                        center = Offset(cx, dotY),
-                        style = Stroke(width = stroke * 0.62f * (1f - m * 0.55f)),
-                    )
-                }
-
-                if (m > 0f) {
-                    translate(left = cx, top = rocketY) {
-                        val scale = stroke * (0.95f + 1.35f * m)
-                        drawFlame(scale, ignite.value, flicker, launch.value)
-                        // Fades in over the first two thirds, so nose and fins emerge from
-                        // inside the dot rather than popping in complete.
-                        drawRocket(scale, markColor, (m / 0.66f).coerceAtMost(1f))
-                    }
-                }
+            // The brand mark: the user's own logo image. The intro keeps its exact timeline
+            // (the LaunchedEffect above is untouched) — the same clocks now drive a bitmap:
+            // arcSweep scales the mark in, markAlpha fades it, ignite lights a halo behind it,
+            // and launch lifts the whole mark while the starfield streams past.
+            Box(contentAlignment = Alignment.Center) {
+                // Soft electric-blue halo, brightening as the engine ignites.
+                Box(
+                    modifier = Modifier
+                        .size(250.dp)
+                        .graphicsLayer { alpha = ignite.value * 0.85f }
+                        .blur(46.dp)
+                        .background(
+                            Brush.radialGradient(
+                                listOf(
+                                    Color(0xFF2E7BFF).copy(alpha = 0.55f),
+                                    Color.Transparent,
+                                )
+                            )
+                        ),
+                )
+                Image(
+                    painter = painterResource(R.drawable.brand_logo),
+                    contentDescription = null,
+                    modifier = Modifier
+                        .size(230.dp)
+                        .graphicsLayer {
+                            alpha = markAlpha.value
+                            val s = 0.86f + 0.14f * arcSweep.value
+                            scaleX = s
+                            scaleY = s
+                            translationY = -26.dp.toPx() * launch.value
+                        }
+                        .shadow(elevation = 18.dp, shape = RoundedCornerShape(46.dp), clip = false)
+                        .clip(RoundedCornerShape(46.dp)),
+                )
             }
 
             Spacer(modifier = Modifier.height(64.dp))

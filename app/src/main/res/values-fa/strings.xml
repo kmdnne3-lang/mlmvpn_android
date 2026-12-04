@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">آقای وی پی ان</string>
+    <string name="app_name">MLM VPN</string>
     <string name="cloud_no_account_connected">هیچ اکانتی متصل نیست</string>
     <string name="cloud_press_add_button">برای دریافت کانفیگ، دکمه افزودن را بزنید.</string>
     <string name="cloud_add_account">افزودن اکانت</string>
@@ -814,7 +814,7 @@
     <string name="vpn_disconnected">قطع</string>
     <string name="vpn_kill_switch">قطع‌کن اضطراری</string>
     <string name="vpn_reconnect">اتصال دوباره</string>
-    <string name="tile_label_vpn">Mlm Vpn</string>
+    <string name="tile_label_vpn">MLM VPN</string>
     <string name="tile_label_tunnel">تونل Mlm</string>
     <string name="wg_data_check">بررسی عبور واقعی داده</string>
     <string name="wg_data_check_hint">پیش از اعلام موفقیت، صبر می‌کند تا ترافیک واقعی رد شود. دست‌دهی وایرگارد روی اپراتورهایی کامل می‌شود که بعد هر بستهٔ داده را دور می‌ریزند، پس دست‌دهی به‌تنهایی چیزی را ثابت نمی‌کند. خاموش‌کردنش اتصال را سریع‌تر می‌کند و معنای «متصل» را کم.</string>

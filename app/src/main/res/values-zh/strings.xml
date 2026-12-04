@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Mlm Vpn</string>
+    <string name="app_name">MLM VPN</string>
     <string name="cloud_no_account_connected">未连接账户</string>
     <string name="cloud_press_add_button">点击“添加”按钮获取配置。</string>
     <string name="cloud_add_account">添加账户</string>
@@ -765,7 +765,7 @@
     <string name="vpn_disconnected">已断开</string>
     <string name="vpn_kill_switch">断网保护</string>
     <string name="vpn_reconnect">重新连接</string>
-    <string name="tile_label_vpn">Mlm Vpn</string>
+    <string name="tile_label_vpn">MLM VPN</string>
     <string name="tile_label_tunnel">Mlm Tunnel</string>
     <string name="wg_data_check">验证数据确实在传输</string>
     <string name="wg_data_check_hint">在报告成功之前等待真实流量通过。有些运营商上 WireGuard 握手能完成，但之后会丢弃所有数据包，所以仅凭握手什么也证明不了。关闭此项连接更快，但“已连接”的含义会打折扣。</string>

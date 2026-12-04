@@ -15,8 +15,8 @@ android {
         applicationId "com.mlmvpn.scanner"
         minSdk 24
         targetSdk 34
-        versionCode 81
-        versionName "1.2.45"
+        versionCode 82
+        versionName "1.2.46"
         // When this APK was built, in minutes since 2026-01-01: the crash collector counts a build
         // as newer by it, so a new APK with the same versionCode still reopens a closed issue it
         // hits (crash/CrashClient.appVersion).
@@ -103,10 +103,11 @@ android {
 
     buildTypes {
         release {
-            // R8: shrink unused library code (keeps all app code + native core).
-            // shrinkResources left off — res is tiny and dynamic lookups exist.
-            minifyEnabled true
-            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+            // R8 shrink OFF for this distribution: with every engine kept verbatim there is no
+            // shrinking pass that can prune a reflectively-reached class, so what is compiled is
+            // exactly what runs. Costs APK size; buys certainty that every section behaves as in
+            // the debug build the sources were developed in.
+            minifyEnabled false
             // MLM CHAT tests: -PmlmTestSign signs a release (R8 and all) with the debug key, so it
             // installs over the test phones' debug builds and keeps their Gereh identities.
             // Real releases are signed in Android Studio as before.

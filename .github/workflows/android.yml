@@ -1,9 +1,9 @@
-name: Build Aghaye VPN APK
+name: Build MLM VPN APK
 
 on:
   workflow_dispatch:
   push:
-    branches: [aghaye-vpn]
+    branches: [release]
 
 jobs:
   build:
@@ -23,13 +23,21 @@ jobs:
       - name: Prepare prebuilt libs
         run: bash scripts/prepare-libs.sh
 
-      - name: Build release APKs (debug-signed)
-        run: gradle :app:assembleRelease -PmlmTestSign --no-daemon
+      - name: Restore release keystore
+        run: echo "${{ secrets.MLMVPN_KEYSTORE_B64 }}" | base64 -d > "$GITHUB_WORKSPACE/release.keystore"
+
+      - name: Build release APKs (release-signed)
+        env:
+          MRVPN_KEYSTORE_FILE: ${{ github.workspace }}/release.keystore
+          MRVPN_KEYSTORE_PASSWORD: ${{ secrets.MLMVPN_KEYSTORE_PASSWORD }}
+          MRVPN_KEY_ALIAS: ${{ secrets.MLMVPN_KEY_ALIAS }}
+          MRVPN_KEY_PASSWORD: ${{ secrets.MLMVPN_KEY_PASSWORD }}
+        run: gradle :app:assembleRelease --no-daemon
 
       - name: Upload APKs
         uses: actions/upload-artifact@v4
         with:
-          name: aghaye-vpn-apk
+          name: mlmvpn-apk
           path: app/build/outputs/apk/release/*.apk
           if-no-files-found: error
           retention-days: 30
