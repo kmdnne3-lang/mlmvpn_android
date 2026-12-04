@@ -39,7 +39,7 @@ import javax.crypto.spec.SecretKeySpec
 object CrowdClient {
 
     private const val TAG = "GameCrowd"
-    const val ENDPOINT = "https://crowd.redacted.invalid"
+    const val ENDPOINT = "https://gb-crowd-8f445d.ehsan44noven.workers.dev"
 
     /** Signs reports. Shipped in the app, so it raises the bar and no more; the service caps writes. */
     private const val APP_KEY = "0000000000000000000000000000000000000000000000000000000000000000"

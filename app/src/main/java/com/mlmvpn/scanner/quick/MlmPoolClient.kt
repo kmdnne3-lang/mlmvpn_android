@@ -45,7 +45,7 @@ object MlmPoolClient {
      * update -- D1's free allowance is per account, and at roughly sixteen thousand daily users
      * this one runs out.
      */
-    private const val DEFAULT_ENDPOINT = "https://pool.redacted.invalid"
+    private const val DEFAULT_ENDPOINT = "https://mlm-pool-7f3a2c.ehsan2novenic2.workers.dev"
 
     /** Marks nodes that came from the pool, so the rest of the app can treat them as locked. */
     const val SOURCE = "mlmvpn"
