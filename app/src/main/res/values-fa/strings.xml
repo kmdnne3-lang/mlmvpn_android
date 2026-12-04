@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">MLM VPN</string>
+    <string name="app_name">بلو وی پی ان</string>
     <string name="cloud_no_account_connected">هیچ اکانتی متصل نیست</string>
     <string name="cloud_press_add_button">برای دریافت کانفیگ، دکمه افزودن را بزنید.</string>
     <string name="cloud_add_account">افزودن اکانت</string>
@@ -814,7 +814,7 @@
     <string name="vpn_disconnected">قطع</string>
     <string name="vpn_kill_switch">قطع‌کن اضطراری</string>
     <string name="vpn_reconnect">اتصال دوباره</string>
-    <string name="tile_label_vpn">MLM VPN</string>
+    <string name="tile_label_vpn">بلو وی پی ان</string>
     <string name="tile_label_tunnel">تونل Mlm</string>
     <string name="wg_data_check">بررسی عبور واقعی داده</string>
     <string name="wg_data_check_hint">پیش از اعلام موفقیت، صبر می‌کند تا ترافیک واقعی رد شود. دست‌دهی وایرگارد روی اپراتورهایی کامل می‌شود که بعد هر بستهٔ داده را دور می‌ریزند، پس دست‌دهی به‌تنهایی چیزی را ثابت نمی‌کند. خاموش‌کردنش اتصال را سریع‌تر می‌کند و معنای «متصل» را کم.</string>
@@ -1200,7 +1200,7 @@
     <string name="minutes_ago"> دقیقه پیش</string>
     <string name="mlm_account_not_found">اکانت MLM یافت نشد!</string>
     <string name="mlm_gateway">گیت‌وی MLM</string>
-    <string name="mlmvpn_private_list">لیست اختصاصی MLMVPN · </string>
+    <string name="mlmvpn_private_list">لیست اختصاصی بلو وی پی ان · </string>
     <string name="months_ago"> ماه پیش</string>
     <string name="move_configs_to_the_connection_page">انتقال %1$s کانفیگ به صفحهٔ اتصال</string>
     <string name="my_list">فهرست من</string>
@@ -2522,7 +2522,7 @@
     <string name="manual_2">دستی</string>
     <string name="means_throwing_away_the_very_thing_that">یعنی دور ریختن همان چیزی که مشکل را نشان می‌دهد.</string>
     <string name="medium_2">متوسط</string>
-    <string name="mlmvpn_private_list_2">لیست اختصاصی MLMVPN</string>
+    <string name="mlmvpn_private_list_2">لیست اختصاصی بلو وی پی ان</string>
     <string name="myself_you_can_leave_it_at_any">را انجام می‌دهم؛ هر جا خواستید می‌توانید رهایش کنید.</string>
     <string name="network_filtering_a_job_for_the_vpn">فیلتر شبکه‌ای (کار VPN، نه این بخش)</string>
     <string name="no_bridge_straight_to_the_tor_network">بدون پل، مستقیم به شبکهٔ تور. برای شبکه‌ای که تور را نبسته باشد</string>

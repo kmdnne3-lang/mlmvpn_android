@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">MLM VPN</string>
+    <string name="app_name">Blue VPN</string>
     <string name="cloud_no_account_connected">未连接账户</string>
     <string name="cloud_press_add_button">点击“添加”按钮获取配置。</string>
     <string name="cloud_add_account">添加账户</string>
@@ -765,7 +765,7 @@
     <string name="vpn_disconnected">已断开</string>
     <string name="vpn_kill_switch">断网保护</string>
     <string name="vpn_reconnect">重新连接</string>
-    <string name="tile_label_vpn">MLM VPN</string>
+    <string name="tile_label_vpn">Blue VPN</string>
     <string name="tile_label_tunnel">Mlm Tunnel</string>
     <string name="wg_data_check">验证数据确实在传输</string>
     <string name="wg_data_check_hint">在报告成功之前等待真实流量通过。有些运营商上 WireGuard 握手能完成，但之后会丢弃所有数据包，所以仅凭握手什么也证明不了。关闭此项连接更快，但“已连接”的含义会打折扣。</string>
@@ -5610,7 +5610,7 @@
     <string name="gereh_wipe_remove">完全移除 Gereh</string>
     <string name="gereh_wipe_clear_info">Gereh 中的所有消息、照片、视频和文件都会从本手机删除，包括你在 Gereh 中关注的 Telegram 频道的帖子。账号、联系人、群组和频道会保留（变为空），官方频道和群组保留其帖子。此操作无法撤销。</string>
     <string name="gereh_wipe_account_info">本手机会先退出你所有的群组和频道（成员会看到），然后删除 Gereh 在本手机上的一切：账号、联系人、消息和文件。Gereh 没有服务器，所以这就是你的全部账号；联系人会保留你的旧名片。再次打开 Gereh 会创建新账号。此操作无法撤销。</string>
-    <string name="gereh_wipe_remove_info">与删除账号相同，并且 Gereh 会从 Blue VPN 中移除：没有图块、没有通知、没有后台运行，就像 MLMVPN 从未有过它。Gereh 的程序文件（约 36 MB）属于已安装的应用，Android 不允许应用自行删除。可在 设置 › 恢复 Gereh 中恢复。</string>
+    <string name="gereh_wipe_remove_info">与删除账号相同，并且 Gereh 会从 Blue VPN 中移除：没有图块、没有通知、没有后台运行，就像 Blue VPN 从未有过它。Gereh 的程序文件（约 36 MB）属于已安装的应用，Android 不允许应用自行删除。可在 设置 › 恢复 Gereh 中恢复。</string>
     <string name="gereh_wipe_yes">删除</string>
     <string name="gereh_wipe_no">取消</string>
     <string name="gereh_wipe_clearing">正在清除 Gereh 数据…</string>

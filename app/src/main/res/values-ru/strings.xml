@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">MLM VPN</string>
+    <string name="app_name">Blue VPN</string>
     <string name="cloud_no_account_connected">Аккаунт не подключён</string>
     <string name="cloud_press_add_button">Нажмите кнопку «Добавить», чтобы получить конфиги.</string>
     <string name="cloud_add_account">Добавить аккаунт</string>
@@ -765,7 +765,7 @@
     <string name="vpn_disconnected">Отключено</string>
     <string name="vpn_kill_switch">Kill switch</string>
     <string name="vpn_reconnect">Переподключить</string>
-    <string name="tile_label_vpn">MLM VPN</string>
+    <string name="tile_label_vpn">Blue VPN</string>
     <string name="tile_label_tunnel">Mlm Tunnel</string>
     <string name="wg_data_check">Проверять, что данные действительно идут</string>
     <string name="wg_data_check_hint">Ждёт, пока пройдёт реальный трафик, прежде чем сообщить об успехе. У некоторых операторов рукопожатие WireGuard проходит, а затем все пакеты данных отбрасываются, поэтому одно рукопожатие ничего не доказывает. Без этой проверки подключение быстрее, но «подключено» значит меньше.</string>

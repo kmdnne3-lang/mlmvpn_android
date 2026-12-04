@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">MLM VPN</string>
+    <string name="app_name">Blue VPN</string>
     <string name="cloud_no_account_connected">No account connected</string>
     <string name="cloud_press_add_button">Press the Add button to get configs.</string>
     <string name="cloud_add_account">Add Account</string>
@@ -822,7 +822,7 @@
          the picker lists them side by side with nothing else to tell them apart, and the one
          below used to read "NetDoctor" — the name of the project the transport stack was
          ported from — which looked like a second, unrelated app the user had not installed. -->
-    <string name="tile_label_vpn">MLM VPN</string>
+    <string name="tile_label_vpn">Blue VPN</string>
     <string name="tile_label_tunnel">Mlm Tunnel</string>
     <string name="wg_data_check">Verify data actually flows</string>
     <string name="wg_data_check_hint">Waits for real traffic to pass before reporting success. A WireGuard handshake completes on carriers that then drop every data packet, so the handshake alone proves nothing. Turning this off connects faster and makes "connected" mean less.</string>
