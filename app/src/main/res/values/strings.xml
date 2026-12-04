@@ -5753,7 +5753,7 @@ After that it builds the combinations itself, measures every one with a real req
     <string name="gereh_wipe_remove">Remove Gereh completely</string>
     <string name="gereh_wipe_clear_info">Every message, photo, video and file in Gereh is deleted from this phone, with the posts of the Telegram channels you follow there. Your account, contacts, groups and channels stay, empty, and the official channel and group keep their posts. This cannot be undone.</string>
     <string name="gereh_wipe_account_info">This phone first leaves all your groups and channels (their members see it), then everything of Gereh on it is deleted: account, contacts, messages and files. Gereh has no server, so this is your whole account; your contacts keep your old card. Opening Gereh again makes a new account. This cannot be undone.</string>
-    <string name="gereh_wipe_remove_info">Like deleting the account, and Gereh is taken out of Blue VPN: no tile, no notifications, nothing in the background, as if MLMVPN never had it. Gereh\'s program files (about 36 MB) are part of the installed app, and Android does not let an app delete those. Settings › Bring Gereh back returns it.</string>
+    <string name="gereh_wipe_remove_info">Like deleting the account, and Gereh is taken out of Blue VPN: no tile, no notifications, nothing in the background, as if Blue VPN never had it. Gereh\'s program files (about 36 MB) are part of the installed app, and Android does not let an app delete those. Settings › Bring Gereh back returns it.</string>
     <string name="gereh_wipe_yes">Delete</string>
     <string name="gereh_wipe_no">Cancel</string>
     <string name="gereh_wipe_clearing">Clearing Gereh\'s data…</string>
