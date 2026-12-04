@@ -595,7 +595,7 @@ suspend fun installCaCertificate(context: android.content.Context) {
         if (android.os.Build.VERSION.SDK_INT < android.os.Build.VERSION_CODES.R) {
             val intent = android.security.KeyChain.createInstallIntent().apply {
                 putExtra(android.security.KeyChain.EXTRA_CERTIFICATE, caFile.readBytes())
-                putExtra(android.security.KeyChain.EXTRA_NAME, "MLM VPN Google Script CA")
+                putExtra(android.security.KeyChain.EXTRA_NAME, "Blue VPN Google Script CA")
                 addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
             }
             context.startActivity(intent)
